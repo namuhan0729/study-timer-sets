@@ -43,6 +43,8 @@ for(const f of files){
    if(q.pts!=null&&q.pts!==3)Q('pts는 3만 허용');
    for(const m of ((q.s||'')+(q.c||[]).join('')).match(/[㉠-㉦ⓐ-ⓔ]/g)||[])if(!marks.has(m))Q(`'${m}'를 언급하지만 지문에 ⟦${m}…⟧ 표시가 없음`);
    if(new Set(q.c||[]).size!==5)Q('선지 중복');
+   const np=(p.paras||[]).filter(x=>x[0]!=='#').length;
+   for(const e of q.e||[])for(const m of String(e).match(/(\d+)문단/g)||[])if(parseInt(m)>np)Q(`해설이 '${m}'을 가리키지만 문단은 ${np}개`);
    answers.push(q.a);
   });
  });
