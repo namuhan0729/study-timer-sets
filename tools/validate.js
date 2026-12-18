@@ -15,8 +15,8 @@ for(const f of files){
  if(!Number.isInteger(s.day)||s.day!==parseInt(String(s.id).slice(1),10))E('day가 id 숫자와 다름');
  ids.add(s.id);
  const ps=s.passages||[];
- if(ps.length!==3)E('지문은 3개(평가원 2 + LEET 1)');
- if(ps.filter(p=>p.kind==='평가원').length!==2||ps.filter(p=>p.kind==='LEET').length!==1)E('구성은 평가원 2 + LEET 1');
+ if(ps.length!==3)E('지문은 3개');
+ {const n1=ps.filter(p=>p.kind==='평가원').length,n2=ps.filter(p=>p.kind==='LEET').length;if(!((n1===2&&n2===1)||(n1===0&&n2===3)))E('구성은 평가원 2 + LEET 1 또는 LEET 3');}
  const answers=[];
  ps.forEach((p,i)=>{
   const P=m=>E(`${i+1}번 지문(${p.id}): `+m);
